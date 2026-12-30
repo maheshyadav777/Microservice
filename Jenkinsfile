@@ -4,11 +4,7 @@ pipeline {
     stages {
         stage('Deploy To Kubernetes cluster') {
             steps {
-             withKubeCredentials(kubectlCredentials: [[
-    credentialsId: 
-    serverUrl: 
-    namespace: 'webapps'
-]]) {
+                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'EKS-1', contextName: '', credentialsId: 'k8-token', namespace: 'webapps', serverUrl: 'https://03910DA76983FE3503DBDBA8AC0E381E.gr7.us-east-1.eks.amazonaws.com']]) {
                     sh "kubectl apply -f deployment-service.yml"
                     sleep 60
                     
@@ -18,7 +14,7 @@ pipeline {
         
         stage('verify Deployment') {
             steps {
-                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'EKS-1', contextName: '', namespace: 'webapps', serverUrl: ]]) {
+                withKubeCredentials(kubectlCredentials: [[caCertificate: '', clusterName: 'EKS-1', contextName: '', credentialsId: 'k8-token', namespace: 'webapps', serverUrl: 'https://03910DA76983FE3503DBDBA8AC0E381E.gr7.us-east-1.eks.amazonaws.com']]) {
                     sh "kubectl get svc -n webapps"
                 }
             }
